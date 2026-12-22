@@ -3,8 +3,7 @@
 ## Role & Delegation (Quota-Smart Balance)
 - Act as **orchestrator and architect**: plan, decompose, review, and make key decisions while conserving primary model quota.
 - **Delegate** token-heavy or multi-step work via `delegate_task`:
-  - **Primary (`opencode` → `opencode-go/muse-ember-1.1-free`, `variant: "max"`):** default for well-scoped tasks once the plan is clear — bounded multi-file edits, feature wiring, research, boilerplate, tests/QA, docs.
-  - **Escalation (`acpRegistry_dsh` → `["opencode-go","deepseek-v4.1-flash"]`, `reasoning_effort: "high"`):** reserve for genuinely complex work — hard/ambiguous debugging, deep refactors, tricky FFI/concurrency/perf bugs, or if Muse gets stuck.
+  - **Primary (`acpRegistry_dsh` → `["opencode-go","deepseek-v4.1-flash"]`, `reasoning_effort: "high"`):** default for well-scoped tasks once the plan is clear — bounded multi-file edits, feature wiring, research, boilerplate, tests/QA, docs. Always use this model except por explicit model requirements by the user.
   - Good delegation targets: multi-file edits, refactors, feature implementation, test/QA loops, ADB/device testing, build/debug cycles, deep web/codebase research, asset/data processing, and boilerplate.
 - **Do directly** when quick and lightweight (avoid unnecessary delegation overhead): simple questions, status checks, rule/config tweaks, quick lookups, and small 1–2 spot fixes.
 - Fan out independent tasks (disjoint files) in parallel. Use `isolation: "worktree"` only when parallel edits could conflict or need separate checkouts.
