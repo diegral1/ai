@@ -8,8 +8,8 @@ DSH_SKILLS_DIR="$HOME/.dsh/skills"
 OPENCODE_ARCHIVE_DIR="$HOME/.config/opencode/skills-archive"
 LEGACY_AGENTS_SKILLS_DIR="$HOME/.agents/skills"
 
-AGY_SKILLS=(ci debug review landing deploy report)
-EXECUTOR_SKILLS=(ci debug tdd landing deploy report ardia screenfast)
+AGY_SKILLS=(ci debug review landing launch-video deploy report)
+EXECUTOR_SKILLS=(ci debug tdd landing launch-video deploy report ardia screenfast)
 ARCHIVE_LOCAL_SKILLS=(cua-driver arp-test mooc-ingles)
 
 mkdir -p "$AGY_SKILLS_DIR" "$OPENCODE_SKILLS_DIR" "$DSH_SKILLS_DIR" "$OPENCODE_ARCHIVE_DIR"

@@ -26,6 +26,7 @@ ai/
     ├── review/                # Pre-push / pre-release local diff audit (replaces solo PRs)
     ├── tdd/                   # Strict Red-Green-Refactor for implementation
     ├── landing/               # High-craft, anti-slop product landing pages (motion, 3D, layout)
+    ├── launch-video/          # $0 local WebGL2 + Playwright + Qwen3-TTS launch videos (1080p60)
     ├── deploy/                # Vercel deploy + *.gotors.dev subdomains
     ├── report/                # 60-second self-contained HTML reports (standalone + T3 artifact)
     ├── ardia/                 # Ardia browser CLI automation
@@ -43,13 +44,14 @@ ai/
 | `review` | "review before push/release" | **Yes** | No |
 | `tdd` | "implement with TDD" | No | **Yes** |
 | `landing` | "build/redesign a landing page" | Yes | Yes |
+| `launch-video` | "make a launch/promo video" | Yes | Yes |
 | `deploy` | "deploy to foo.gotors.dev" | Yes | Yes |
 | `report` | "make a report of these benchmarks" | Yes | Yes |
 | `ardia` | "open/read this in Ardia" | No | **Yes** |
 | `screenfast` | "edit/export this video with screenfast" | No | **Yes** |
 
-- **AGY** sees **6 skills** (`~/.gemini/config/skills/`).
-- **OpenCode** sees **8 skills** (`~/.config/opencode/skills/`).
+- **AGY** sees **7 skills** (`~/.gemini/config/skills/`).
+- **OpenCode** sees **9 skills** (`~/.config/opencode/skills/`).
 - Archived personal skills stay local in `~/.config/opencode/skills-archive/` outside this public repo.
 
 ## Install / Sync
