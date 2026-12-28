@@ -11,8 +11,8 @@ This workflow splits cognitive work across two distinct roles:
 | Layer | Harness | Role | Strength |
 | :--- | :--- | :--- | :--- |
 | **Orchestrator / Architect** | AGY (Frontier model) | Explore, audit, design, decompose, review diffs, make decisions | High reasoning, low hallucination, architectural judgment |
-| **Executor / Builder (Primary)** | OpenCode (`muse-ember-1.1-free`, `variant: "max"`) | Default for well-scoped tasks once the plan is clear: bounded multi-file edits, feature wiring, research, boilerplate, tests/QA, docs | Fast, free, high throughput under clear constraints |
-| **Executor / Builder (Escalation)** | DeepSeek Harness (`dsh` ACP, DeepSeek V4.1 Flash 1214 via OpenCode Go) | Hard/ambiguous debugging, deep refactors, tricky FFI/concurrency/perf bugs, or when Muse gets stuck | Native append-only cache, parallel tool calling, highest benchmark score for DeepSeek |
+| **Executor / Builder (Default / High-Volume)** | DeepSeek Harness (`dsh` ACP, `deepseek-v4.1-flash` 1214 via OpenCode Go, `reasoning_effort: "high"`) | Default for well-scoped backend/CLI work, boilerplate, mechanical multi-file edits, running existing test/build/debug loops, device/browser automation, docs | Offloads Antigravity quota, parallel tool calling, native append-only cache, 384K output ceiling, executor skills (`tdd`, `ardia`, `screenfast`) |
+| **Executor / Builder (Reasoning, UI & Multimodal)** | AGY (`gemini-helium`, `thought_level: "high"` / `"xhigh"`) | Frontend/UI/CSS polish, multimodal inputs (images/video/audio/PDFs), nuanced multi-file refactors, ambiguous bugs, authoring non-trivial tests, long-context synthesis, or when DeepSeek stalls | Higher reasoning ceiling (AA Index 50–55 vs ~40), native full multimodality, stronger repo discipline (-54% repeat reads) |
 
 **Rule of separation:** Keep each harness's skill list strictly scoped to its role. Do not load executor-only tools (`ardia`, `screenfast`, `tdd`) into the orchestrator, and do not load orchestrator-only skills (`review`) into the executor.
 
