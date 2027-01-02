@@ -20,17 +20,17 @@ ai/
 │   └── global-AGENTS.md       # Machine-global executor rules (~/.config/opencode/AGENTS.md)
 ├── docs/
 │   └── playbook.md            # Core engineering research & workflow principles
-└── skills/                    # Single source of truth for all active skills
-    ├── ci/                    # Solo CI/CD (<2 min), pre-push hooks, linters, Harness Engineering
-    ├── debug/                 # Reproducible feedback-loop debugging + empirical proof
-    ├── review/                # Pre-push / pre-release local diff audit (replaces solo PRs)
-    ├── tdd/                   # Strict Red-Green-Refactor for implementation
-    ├── landing/               # High-craft, anti-slop product landing pages (motion, 3D, layout)
-    ├── launch-video/          # $0 local WebGL2 + Playwright + Qwen3-TTS launch videos (1080p60)
+├── skills/                    # Single source of truth for active skills
+│   ├── ci/                    # Solo CI/CD (<2 min), pre-push hooks, linters, Harness Engineering
+│   ├── debug/                 # Reproducible feedback-loop debugging + empirical proof
+│   ├── review/                # Pre-push / pre-release local diff audit (replaces solo PRs)
+│   ├── tdd/                   # Strict Red-Green-Refactor for implementation
+│   ├── report/                # 60-second self-contained HTML reports (standalone + T3 artifact)
+│   ├── deepswarm/             # Parallel deep-research swarm + lossless frontier synthesis
+│   └── ardia/                 # Ardia browser CLI automation
+└── skills-archive/            # Inactive versioned skills (0 boot tokens; easy to re-enable)
     ├── deploy/                # Vercel deploy + *.gotors.dev subdomains
-    ├── report/                # 60-second self-contained HTML reports (standalone + T3 artifact)
-    ├── deepswarm/             # Parallel deep-research swarm + lossless frontier synthesis
-    ├── ardia/                 # Ardia browser CLI automation
+    ├── landing/               # High-craft product landing pages
     └── screenfast/            # Headless ScreenFast video editing CLI
 ```
 
@@ -43,18 +43,14 @@ ai/
 | `ci` | "audit CI", "add hooks/CI", "fix slow CI" | Yes | Yes |
 | `debug` | "debug this", "diagnose this bug/regression" | Yes | Yes |
 | `review` | "review before push/release" | **Yes** | No |
+| `deepswarm` | "run a deepswarm / research swarm" | **Yes** | No *(loaded by path on demand)* |
 | `tdd` | "implement with TDD" | No | **Yes** |
-| `landing` | "build/redesign a landing page" | Yes | Yes |
-| `launch-video` | "make a launch/promo video" | Yes | Yes |
-| `deploy` | "deploy to foo.gotors.dev" | Yes | Yes |
 | `report` | "make a report of these benchmarks" | Yes | Yes |
-| `deepswarm` | "run a deepswarm / research swarm" | Yes | Yes |
-| `ardia` | "open/read this in Ardia" | No | **Yes** |
-| `screenfast` | "edit/export this video with screenfast" | No | **Yes** |
+| `ardia` | "open/read this in Ardia" | Yes | Yes |
 
-- **AGY** sees **8 skills** (`~/.gemini/config/skills/`).
-- **Executors (`dsh` / OpenCode)** see **10 skills** (`~/.dsh/skills/` and `~/.config/opencode/skills/`).
-- Archived personal skills stay local in `~/.config/opencode/skills-archive/` outside this public repo.
+- **AGY** sees **6 skills** (`~/.gemini/config/skills/`).
+- **Executors (`dsh` / OpenCode)** see **5 skills** (`~/.dsh/skills/` and `~/.config/opencode/skills/`).
+- Inactive repo skills live in `skills-archive/`; private local-only skills stay in `~/.config/opencode/skills-archive/` outside this public repo.
 
 ## Install / Sync
 

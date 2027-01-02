@@ -11,10 +11,10 @@ This workflow splits cognitive work across two distinct roles:
 | Layer | Harness | Role | Strength |
 | :--- | :--- | :--- | :--- |
 | **Orchestrator / Architect** | AGY (Frontier model) | Explore, audit, design, decompose, review diffs, make decisions | High reasoning, low hallucination, architectural judgment |
-| **Executor / Builder (Default / High-Volume)** | DeepSeek Harness (`dsh` ACP, `deepseek-v4.1-flash` 1214 via OpenCode Go, `reasoning_effort: "high"`) | Default for well-scoped backend/CLI work, boilerplate, mechanical multi-file edits, running existing test/build/debug loops, device/browser automation, docs | Offloads Antigravity quota, parallel tool calling, native append-only cache, 384K output ceiling, executor skills (`tdd`, `ardia`, `screenfast`) |
+| **Executor / Builder (Default / High-Volume)** | DeepSeek Harness (`dsh` ACP, `deepseek-v4.1-flash` 1214 via OpenCode Go, `reasoning_effort: "high"`) | Default for well-scoped backend/CLI work, boilerplate, mechanical multi-file edits, running existing test/build/debug loops, device/browser automation, docs | Offloads Antigravity quota, parallel tool calling, native append-only cache, 384K output ceiling, executor skills (`tdd`, `ardia`) |
 | **Executor / Builder (Reasoning, UI & Multimodal)** | AGY (`gemini-helium`, `thought_level: "high"` / `"xhigh"`) | Frontend/UI/CSS polish, multimodal inputs (images/video/audio/PDFs), nuanced multi-file refactors, ambiguous bugs, authoring non-trivial tests, long-context synthesis, or when DeepSeek stalls | Higher reasoning ceiling (AA Index 50–55 vs ~40), native full multimodality, stronger repo discipline (-54% repeat reads) |
 
-**Rule of separation:** Keep each harness's skill list strictly scoped to its role. Do not load executor-only tools (`ardia`, `screenfast`, `tdd`) into the orchestrator, and do not load orchestrator-only skills (`review`) into the executor.
+**Rule of separation:** Keep each harness's skill list strictly scoped to its role. Do not load executor-only skills (`tdd`) into the orchestrator, and do not load orchestrator-only skills (`review`, `deepswarm`) into executors (pass `deepswarm/SKILL.md` by literal path only when launching swarm workers). Keep inactive skills in `skills-archive/` so they cost zero boot tokens.
 
 ---
 
@@ -101,7 +101,7 @@ Enterprise PR workflows exist to solve **team coordination**, not solo quality. 
 
 - **Progressive Disclosure:** Frontmatter (`name` + `description`) is a *context pointer*. Front-load the leading verb/noun, list one trigger per distinct branch, and avoid synonyms or contradictions.
 - **Model-Agnostic Skills (`@theo`):** Never hardcode model names inside skills. Keep model routing in `global-GEMINI.md`.
-- **Natural 1-Word Names:** Name skills after what you actually say while working (`ci`, `debug`, `review`, `tdd`, `landing`, `deploy`, `report`, `deepswarm`).
+- **Natural 1-Word Names:** Name skills after what you actually say while working (`ci`, `debug`, `review`, `tdd`, `report`, `deepswarm`, `ardia`).
 - **CLI-First, Minimal MCPs:** Every active MCP injects tool schemas on every turn. Prefer fast CLIs (`gh`, `vercel`, `ardia`, `just`) over MCP servers unless persistent state or complex auth genuinely justifies an MCP.
 
 ---
@@ -113,7 +113,8 @@ Drawn from practical swarm patterns (Dax, Kit Langton, `jjpstack`, and Dan Shapi
 - **Cheap parallel breadth → one lossless frontier synthesis:** Fan out disjoint researchers on the fast high-volume executor, write raw reports to disk, then feed every complete report (unfiltered) into a single frontier pass. Pre-filtering hides the one contrarian result that changes the design.
 - **Defeat search smuggling (population first):** Separate hard constraints from guesses before choosing search terms. Ask *"could the opposite answer have turned up here?"* Enumerate neutral categories or full directories first; use a quick 3–5 scout pre-pass when entering an unfamiliar domain.
 - **Raw pointers over summaries (research & cold reviews):** For open-ended research or cold reviews, pass raw thread IDs, files, and the user's own words rather than paraphrased briefs so delegates inherit zero framing bias. (Scoped implementation briefs still stay tight and deterministic per §2.)
-- **Mandatory Liveness Gate:** Never recommend a platform, API, library, or opportunity as "live/available now" from old articles or snippets. Verify current availability, pricing, and eligibility directly on the primary source, or tag it `[UNVERIFIED]`.
+- **Mandatory Liveness Gate (no date smuggling):** Separate recent empirical evidence (last 12–24 months) from live status. Never force brand-new calendar years into search queries; verify current availability, pricing, and eligibility directly on the primary source today, or tag it `[UNVERIFIED]`.
+- **Anti-overlap boundaries & structured handoffs:** Tell each worker what adjacent peers cover to avoid duplicate searches, and require a structured summary block + full raw report on disk.
 - **Adaptive concurrency & quiet chat:** On shared/rate-limited pools, run a sliding window (5–6 concurrent) and back off automatically on `429`. Suppress per-worker progress spam and deliver one self-contained final answer.
 
 ---
@@ -135,7 +136,7 @@ Because subagents absorb the messy logs, file reads, and test loops, your Fronti
 | **Fix a bug / regression** | Share symptom & reproduction context. | Delegate with `debug` (reproducible loop → root cause → regression test). | Confirm regression test exists; harden harness if needed. |
 | **Optimize / benchmark** | State current metric, target metric & rejection criterion (*"prove empirically"*). | OpenCode benchmarks before/after; use `report` if you want a visual comparison. | Keep only changes backed by real numbers. |
 | **Fix slow CI / release failures** | Run `ci` on the repo. | Move checks to local `pre-push` (<30s), optimize CI (<2 min), prune bloated `.md` files. | Verify wall-clock time locally. |
-| **Ship / Release** | Ask Frontier for `review` on `git diff <last-tag>..HEAD`. | Clear any **Blocker** findings. | `git push` (triggers `pre-push` → CI) → `deploy` if web app. |
+| **Ship / Release** | Ask Frontier for `review` on `git diff <last-tag>..HEAD`. | Clear any **Blocker** findings. | `git push` (triggers `pre-push` → CI) → promote/deploy release. |
 | **Deep research / unknown space** | State raw goal, real constraints & non-negotiables (zero assumed solutions). Run `deepswarm`. | Optional 3–5 scouts → 12–20 disjoint executor researchers (sliding window, liveness checks) → 1 lossless frontier synthesis. | Spot-check decisive claims; run minimal real-world experiment. |
 | **Evaluate new AI article/tool** | Open an agent inside `~/ai` and paste the link/text. | `~/ai/AGENTS.md` runs empirical audit (**Adopt / Adapt / Reject**). | Apply minimal diff only if approved; run `./install.sh` if skills changed. |
 
