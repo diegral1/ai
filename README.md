@@ -3,7 +3,7 @@
 Personal, minimal, high-leverage AI engineering setup for a **solo two-model orchestration workflow**:
 
 - **AGY (Frontier / Orchestrator):** explores without bias, designs architecture, reviews diffs, and orchestrates.
-- **OpenCode (Fast Executor):** implements, debugs, runs TDD loops, and operates local CLI tools.
+- **Executors (`dsh` / OpenCode):** implement, debug, run TDD loops, run parallel research swarms, and operate local CLI tools.
 
 Single source of truth for skills, global orchestration rules, and engineering research. Zero bloat, zero duplicated skills, CLI-first.
 
@@ -29,6 +29,7 @@ ai/
     ├── launch-video/          # $0 local WebGL2 + Playwright + Qwen3-TTS launch videos (1080p60)
     ├── deploy/                # Vercel deploy + *.gotors.dev subdomains
     ├── report/                # 60-second self-contained HTML reports (standalone + T3 artifact)
+    ├── deepswarm/             # Parallel deep-research swarm + lossless frontier synthesis
     ├── ardia/                 # Ardia browser CLI automation
     └── screenfast/            # Headless ScreenFast video editing CLI
 ```
@@ -37,7 +38,7 @@ ai/
 
 `install.sh` symlinks only the skills each harness actually needs, keeping context windows clean:
 
-| Skill | Natural trigger | AGY (Orchestrator) | OpenCode (Executor) |
+| Skill | Natural trigger | AGY (Orchestrator) | Executors (`dsh` / OpenCode) |
 | :--- | :--- | :---: | :---: |
 | `ci` | "audit CI", "add hooks/CI", "fix slow CI" | Yes | Yes |
 | `debug` | "debug this", "diagnose this bug/regression" | Yes | Yes |
@@ -47,11 +48,12 @@ ai/
 | `launch-video` | "make a launch/promo video" | Yes | Yes |
 | `deploy` | "deploy to foo.gotors.dev" | Yes | Yes |
 | `report` | "make a report of these benchmarks" | Yes | Yes |
+| `deepswarm` | "run a deepswarm / research swarm" | Yes | Yes |
 | `ardia` | "open/read this in Ardia" | No | **Yes** |
 | `screenfast` | "edit/export this video with screenfast" | No | **Yes** |
 
-- **AGY** sees **7 skills** (`~/.gemini/config/skills/`).
-- **OpenCode** sees **9 skills** (`~/.config/opencode/skills/`).
+- **AGY** sees **8 skills** (`~/.gemini/config/skills/`).
+- **Executors (`dsh` / OpenCode)** see **10 skills** (`~/.dsh/skills/` and `~/.config/opencode/skills/`).
 - Archived personal skills stay local in `~/.config/opencode/skills-archive/` outside this public repo.
 
 ## Install / Sync

@@ -101,12 +101,24 @@ Enterprise PR workflows exist to solve **team coordination**, not solo quality. 
 
 - **Progressive Disclosure:** Frontmatter (`name` + `description`) is a *context pointer*. Front-load the leading verb/noun, list one trigger per distinct branch, and avoid synonyms or contradictions.
 - **Model-Agnostic Skills (`@theo`):** Never hardcode model names inside skills. Keep model routing in `global-GEMINI.md`.
-- **Natural 1-Word Names:** Name skills after what you actually say while working (`ci`, `debug`, `review`, `tdd`, `landing`, `deploy`, `report`).
+- **Natural 1-Word Names:** Name skills after what you actually say while working (`ci`, `debug`, `review`, `tdd`, `landing`, `deploy`, `report`, `deepswarm`).
 - **CLI-First, Minimal MCPs:** Every active MCP injects tool schemas on every turn. Prefer fast CLIs (`gh`, `vercel`, `ardia`, `just`) over MCP servers unless persistent state or complex auth genuinely justifies an MCP.
 
 ---
 
-## 7. Daily Field Guide (Quick Reference)
+## 7. Deep Research Swarms & Anti-Bias Evidence (`deepswarm`)
+
+Drawn from practical swarm patterns (Dax, Kit Langton, `jjpstack`, and Dan Shapiro's *Search Smuggling*):
+
+- **Cheap parallel breadth → one lossless frontier synthesis:** Fan out disjoint researchers on the fast high-volume executor, write raw reports to disk, then feed every complete report (unfiltered) into a single frontier pass. Pre-filtering hides the one contrarian result that changes the design.
+- **Defeat search smuggling (population first):** Separate hard constraints from guesses before choosing search terms. Ask *"could the opposite answer have turned up here?"* Enumerate neutral categories or full directories first; use a quick 3–5 scout pre-pass when entering an unfamiliar domain.
+- **Raw pointers over summaries (research & cold reviews):** For open-ended research or cold reviews, pass raw thread IDs, files, and the user's own words rather than paraphrased briefs so delegates inherit zero framing bias. (Scoped implementation briefs still stay tight and deterministic per §2.)
+- **Mandatory Liveness Gate:** Never recommend a platform, API, library, or opportunity as "live/available now" from old articles or snippets. Verify current availability, pricing, and eligibility directly on the primary source, or tag it `[UNVERIFIED]`.
+- **Adaptive concurrency & quiet chat:** On shared/rate-limited pools, run a sliding window (5–6 concurrent) and back off automatically on `429`. Suppress per-worker progress spam and deliver one self-contained final answer.
+
+---
+
+## 8. Daily Field Guide (Quick Reference)
 
 ### When to open a new thread (Orchestrator Mode)
 Because subagents absorb the messy logs, file reads, and test loops, your Frontier thread stays much cleaner than a single-agent chat:
@@ -124,5 +136,6 @@ Because subagents absorb the messy logs, file reads, and test loops, your Fronti
 | **Optimize / benchmark** | State current metric, target metric & rejection criterion (*"prove empirically"*). | OpenCode benchmarks before/after; use `report` if you want a visual comparison. | Keep only changes backed by real numbers. |
 | **Fix slow CI / release failures** | Run `ci` on the repo. | Move checks to local `pre-push` (<30s), optimize CI (<2 min), prune bloated `.md` files. | Verify wall-clock time locally. |
 | **Ship / Release** | Ask Frontier for `review` on `git diff <last-tag>..HEAD`. | Clear any **Blocker** findings. | `git push` (triggers `pre-push` → CI) → `deploy` if web app. |
+| **Deep research / unknown space** | State raw goal, real constraints & non-negotiables (zero assumed solutions). Run `deepswarm`. | Optional 3–5 scouts → 12–20 disjoint executor researchers (sliding window, liveness checks) → 1 lossless frontier synthesis. | Spot-check decisive claims; run minimal real-world experiment. |
 | **Evaluate new AI article/tool** | Open an agent inside `~/ai` and paste the link/text. | `~/ai/AGENTS.md` runs empirical audit (**Adopt / Adapt / Reject**). | Apply minimal diff only if approved; run `./install.sh` if skills changed. |
 
